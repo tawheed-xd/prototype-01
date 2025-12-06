@@ -1,0 +1,111 @@
+/* src/components/Hero/Hero.module.css */
+
+.hero {
+  width: 100%;
+  padding: 120px 0 80px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.4),
+      rgba(255, 255, 255, 0.9)
+    ),
+    url("")
+      center/cover no-repeat;
+}
+
+.content {
+  max-width: 720px;
+  padding: 20px 0;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: 3.2rem;
+  line-height: 1.1;
+  color: var(--color-foreground);
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  max-width: 520px;
+  color: var(--color-muted);
+  margin-bottom: 1.8rem;
+}
+
+.buttons {
+  display: flex;
+  gap: 12px;
+}
+
+/* Responsive */
+@media (max-width: 780px) {
+  .title {
+    font-size: 2.4rem;
+  }
+  .hero {
+    padding: 100px 0 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 2rem;
+  }
+  .buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* heromodule */
+
+/* src/components/Hero/Hero.module.css (merge/replace these rules) */
+
+.hero {
+  width: 100%;
+  padding: 120px 0 80px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-contrast);
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0.9)),
+    url("https://images.unsplash.com/photo-1520975918318-3d8a5a1fa58e?auto=format&fit=crop&q=80&w=2000");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* limit content width and allow center */
+.content {
+  max-width: 720px;
+  padding: 20px 0;
+}
+
+/* fluid heading:
+   - clamp(min, preferred, max)
+   - fallback for older browsers still works with font-size base */
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 4vw + 0.6rem, 3.2rem);
+  line-height: 1.08;
+  color: var(--color-foreground);
+  margin-bottom: 1rem;
+}
+
+/* make subtitle slightly smaller on phones */
+.subtitle {
+  font-size: clamp(0.95rem, 1.2vw + 0.6rem, 1.1rem);
+  max-width: 520px;
+  color: var(--color-muted);
+  margin-bottom: 1.8rem;
+}
+
+/* hero padding adjustments */
+@media (max-width: 980px) {
+  .hero { padding: 100px 0 60px; }
+}
+@media (max-width: 560px) {
+  .hero { padding: 72px 0 48px; }
+  .content { padding: 0 6px; }
+}

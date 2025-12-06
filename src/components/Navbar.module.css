@@ -1,0 +1,188 @@
+/* src/components/Navbar.module.css */
+
+.nav {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.6));
+  border-bottom: 1px solid var(--color-line);
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  box-sizing: border-box;
+}
+
+/* Left / Logo */
+.left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--color-foreground);
+  font-weight: 700;
+}
+
+.logoSerif {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.logoSans {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: rgba(0,0,0,0.75);
+  font-weight: 600;
+}
+
+/* Nav links (desktop) */
+.links {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+/* Individual link */
+.link {
+  padding: 10px 6px;
+  color: var(--color-foreground);
+  font-weight: 500;
+  border-radius: 6px;
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.link:hover {
+  transform: translateY(-3px);
+  color: var(--color-foreground);
+}
+
+.active {
+  box-shadow: inset 0 -4px 0 0 rgba(0,0,0,0.06);
+}
+
+/* Actions (CTA) */
+.actions {
+  display: flex;
+  align-items: center;
+  margin-left: 6px;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--color-foreground);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+}
+
+/* Hamburger - hidden on desktop */
+.hamburger {
+  display: none;
+  background: transparent;
+  border: none;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--color-foreground);
+}
+
+/* Bars animation classes - use transitions for smooth morph */
+.barTop, .barMiddle, .barBottom,
+.barTopOpen, .barMiddleOpen, .barBottomOpen {
+  transition: transform 260ms cubic-bezier(.2,.9,.2,1), opacity 180ms ease;
+}
+
+/* When open, animate to "X" */
+.barTopOpen {
+  transform: translateY(6px) rotate(45deg);
+}
+.barMiddleOpen {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+.barBottomOpen {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+/* Mobile behavior */
+@media (max-width: 880px) {
+  .links {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 64px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.98));
+    border-bottom: 1px solid var(--color-line);
+    padding: 20px;
+    flex-direction: column;
+    gap: 12px;
+    transform-origin: top;
+    transform: translateY(-8px) scaleY(0.98);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease, transform 220ms cubic-bezier(.2,.9,.2,1);
+  }
+
+  .links.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scaleY(1);
+  }
+
+  .hamburger {
+    display: inline-flex;
+  }
+
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .actions { margin-top: 8px; }
+}
+
+/* src/components/Navbar.module.css (add/merge) */
+
+/* Increase tappable area for links & cta on mobile */
+.link, .cta {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Make nav links full width in mobile panel for easier tapping */
+@media (max-width: 880px) {
+  .links {
+    padding: 20px;
+  }
+  .links .link {
+    width: 100%;
+    padding: 12px 10px;
+    border-radius: 8px;
+  }
+  .cta {
+    width: 100%;
+    display: inline-flex;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,35 @@
+/* src/components/Button.module.css */
+.btn {
+  /* Use global variables for spacing / typography */
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-family: var(--font-sans);
+  border: 1px solid rgba(0,0,0,0.06);
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+/* Primary variant — filled black with white text */
+.primary {
+  background: var(--color-foreground);
+  color: #fff;
+  border: none;
+}
+
+/* Ghost variant — outline */
+.ghost {
+  background: transparent;
+  color: var(--color-foreground);
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+/* Micro interactions */
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
